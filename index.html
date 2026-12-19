@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="Discover, compare and shortlist cars in India with ReRa Car Search 360.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<title>ReRa Car Search 360</title>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brandmark">R</span><span>ReRa <small>CAR SEARCH 360</small></span></a><button id="installBtn" class="btn btn-outline hidden">Install app</button></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">YOUR PERSONAL CAR BUYING COMPANION</div>
+ <h1>Find the car that<br><span>fits your life.</span></h1>
+ <p>Discover Indian cars, compare your favourites and make a confident buying decision.</p>
+ <div class="hero-actions"><button class="btn btn-primary" data-tab="finder">Find my car <span>→</span></button><button class="btn btn-ghost" data-tab="discover">Explore cars</button></div>
+ <div class="stats"><div><b id="carCount">40+</b><small>Cars in starter catalogue</small></div><div><b>6</b><small>Research tools</small></div><div><b>₹0</b><small>App subscription target</small></div></div>
+</section>
+<nav class="tabs" aria-label="Main navigation">
+<button class="tab active" data-tab="discover">Discover</button><button class="tab" data-tab="finder">Car Finder</button><button class="tab" data-tab="compare">Compare <i id="compareCount">0</i></button><button class="tab" data-tab="saved">Shortlist <i id="savedCount">0</i></button><button class="tab" data-tab="tools">EMI & Research</button>
+</nav>
+<section id="discover" class="page active">
+ <div class="section-head"><div><div class="eyebrow">INDIAN CAR CATALOGUE</div><h2>Explore cars</h2><p>Search by model, brand or body style.</p></div><span class="count-pill" id="resultCount"></span></div>
+ <div class="filters">
+  <input id="searchInput" class="field search" placeholder="Search cars or brands…" autocomplete="off">
+  <select id="brandFilter" class="field"><option value="">All brands</option></select>
+  <select id="fuelFilter" class="field"><option value="">All fuel types</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Strong Hybrid</option><option>Electric</option></select>
+  <select id="bodyFilter" class="field"><option value="">All body types</option></select>
+  <select id="seatFilter" class="field"><option value="">Any seating</option><option value="5">5 seats</option><option value="6">6 seats</option><option value="7">7+ seats</option></select>
+  <select id="sortFilter" class="field"><option value="name">Sort: A–Z</option><option value="price">Price: low to high</option><option value="seats">Seating capacity</option></select>
+ </div>
+ <div id="carGrid" class="car-grid"></div><div id="emptyState" class="empty hidden">No matching cars. Try changing your filters.</div>
+</section>
+<section id="finder" class="page">
+ <div class="section-head"><div><div class="eyebrow">PERSONALISED MATCHING</div><h2>Find your car</h2><p>Tell us what matters. We'll rank matching catalogue entries.</p></div></div>
+ <div class="panel">
+  <div class="form-grid">
+   <label>Maximum budget (₹ lakh)<input id="budget" class="field" type="number" min="3" max="200" value="25"></label>
+   <label>Minimum seating<select id="needSeats" class="field"><option value="5">5 or more</option><option value="6">6 or more</option><option value="7" selected>7 or more</option></select></label>
+   <label>Preferred fuel<select id="needFuel" class="field"><option value="Any">Any fuel</option><option>Petrol</option><option>Strong Hybrid</option><option>CNG</option><option>Electric</option></select></label>
+   <label>Body type<select id="needBody" class="field"><option value="Any">Any body type</option><option>SUV</option><option>MPV</option><option>Compact SUV</option><option>Sedan</option></select></label>
+   <label class="full">Must-have / preferences<input id="mustHave" class="field" placeholder="e.g. automatic, large boot, low maintenance"></label>
+  </div>
+  <button id="findMatches" class="btn btn-primary">Show my matches →</button>
+ </div>
+ <div id="matchSummary" class="match-summary"></div><div id="matchGrid" class="car-grid"></div>
+</section>
+<section id="compare" class="page">
+ <div class="section-head"><div><div class="eyebrow">SIDE-BY-SIDE</div><h2>Compare cars</h2><p>Select up to three cars using the compare control on each card.</p></div></div>
+ <div id="compareArea" class="panel"><p class="muted">No cars selected yet. Go to Discover and tap Compare on a car.</p></div>
+</section>
+<section id="saved" class="page">
+ <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL GARAGE</div><h2>My shortlist</h2><p>Keep the cars you're considering in one place on this device.</p></div></div>
+ <div id="savedGrid" class="car-grid"></div><div id="savedEmpty" class="empty">Your shortlist is empty. Save cars from Discover.</div>
+</section>
+<section id="tools" class="page">
+ <div class="section-head"><div><div class="eyebrow">BUY SMARTER</div><h2>EMI & research tools</h2><p>Estimate your loan and open targeted research for any car.</p></div></div>
+ <div class="tool-grid">
+  <div class="panel"><h3>Car loan calculator</h3><label>On-road / loan amount (₹)<input id="loanAmount" class="field" type="number" value="1800000"></label><label>Down payment (₹)<input id="downPayment" class="field" type="number" value="300000"></label><label>Annual interest (%)<input id="interest" class="field" type="number" step=".1" value="9.5"></label><label>Tenure (years)<input id="tenure" class="field" type="number" value="7"></label><button id="calcEmi" class="btn btn-primary">Calculate EMI</button><div id="emiResult" class="emi-result">Enter your figures to calculate.</div></div>
+  <div class="panel"><h3>Research any car</h3><p class="muted">Open focused searches for current prices, official specifications, owner feedback and safety information.</p><input id="researchCar" class="field" placeholder="e.g. Toyota Innova Hycross"><div class="research-links"><button class="research" data-research="price">Latest price & variants ↗</button><button class="research" data-research="official">Official specifications ↗</button><button class="research" data-research="reviews">Owner reviews ↗</button><button class="research" data-research="safety">Safety rating ↗</button><button class="research" data-research="mileage">Real-world mileage ↗</button><button class="research" data-research="service">Service & maintenance ↗</button></div></div>
+ </div>
+ <div class="notice"><b>Data transparency</b><p>The starter catalogue is a discovery index, not a live manufacturer database. Prices are broad indicative ex-showroom ranges and can be outdated. Verify exact model-year, variant, availability, safety rating and Hyderabad on-road price with official sources and dealers before deciding. Some models/variants may be discontinued or updated.</p></div>
+</section>
+</main>
+<footer><b>ReRa Car Search 360</b><span>Independent car research companion · Built for India</span><small>Version 1.0 · Catalogue data requires periodic verification</small></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="cars.js"></script><script src="app.js"></script>
+</body></html>
